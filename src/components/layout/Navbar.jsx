@@ -5,18 +5,22 @@ function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [active, setActive] = useState("");
 
-    // Detectar scroll
     useEffect(() => {
         const handleScroll = () => {
+
+            // Detectar scroll navbar
             setScrolled(window.scrollY > 50);
 
+            // Detectar sección activa
             const sections = ["services", "about", "contact"];
             let current = "";
 
             sections.forEach((id) => {
                 const section = document.getElementById(id);
+
                 if (section) {
-                    const top = section.offsetTop - 100;
+                    const top = section.offsetTop - 120;
+
                     if (window.scrollY >= top) {
                         current = id;
                     }
@@ -27,43 +31,71 @@ function Navbar() {
         };
 
         window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
+
+        // Ejecutar una vez al cargar
+        handleScroll();
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
     }, []);
 
     return (
-        <nav className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
+        <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
 
             {/* LOGO */}
             <div className="logo-container">
                 <img src="/Logo.jpg" alt="logo" className="logo-img" />
             </div>
 
-            {/* LINKS */}
+            {/* LINKS DESKTOP */}
             <div className="nav-links">
-                <a href="#services" className={active === "services" ? "active" : ""}>
+                <a
+                    href="#services"
+                    className={active === "services" ? "active" : ""}
+                >
                     Servicios
                 </a>
-                <a href="#about" className={active === "about" ? "active" : ""}>
+
+                <a
+                    href="#about"
+                    className={active === "about" ? "active" : ""}
+                >
                     Sobre
                 </a>
-                <a href="#contact" className={active === "contact" ? "active" : ""}>
+
+                <a
+                    href="#contact"
+                    className={active === "contact" ? "active" : ""}
+                >
                     Contacto
                 </a>
             </div>
 
-            {/* HAMBURGUESA */}
-            <div className="menu-toggle" onClick={() => setOpen(!open)}>
+            {/* BOTÓN HAMBURGUESA */}
+            <div
+                className="menu-toggle"
+                onClick={() => setOpen(!open)}
+            >
                 <span className={open ? "line open" : "line"}></span>
                 <span className={open ? "line open" : "line"}></span>
                 <span className={open ? "line open" : "line"}></span>
             </div>
 
-            {/* MENU MOBILE */}
+            {/* MENÚ MOBILE */}
             {open && (
                 <div className="mobile-menu">
-                    <a href="#services" onClick={() => setOpen(false)}>Servicios</a>
-                    <a href="#about" onClick={() => setOpen(false)}>Sobre</a>
-                    <a href="#contact" onClick={() => setOpen(false)}>Contacto</a>
+                    <a href="#services" onClick={() => setOpen(false)}>
+                        Servicios
+                    </a>
+
+                    <a href="#about" onClick={() => setOpen(false)}>
+                        Sobre
+                    </a>
+
+                    <a href="#contact" onClick={() => setOpen(false)}>
+                        Contacto
+                    </a>
                 </div>
             )}
         </nav>

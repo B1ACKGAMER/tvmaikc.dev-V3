@@ -2,97 +2,204 @@ import { useState } from "react";
 import {
     FaLaptopCode,
     FaTools,
-    FaGamepad,
-    FaGlobe
+    FaHeadset,
+    FaGamepad
 } from "react-icons/fa";
 
-import Card from "../UI/card";
+import { motion } from "framer-motion";
 
-const services = [
+const servicesData = [
     {
-        id: "soporte",
+        id: 1,
         title: "Soporte Técnico",
-        icon: <FaLaptopCode />,
-        description: "Solución de problemas y mantenimiento de equipos",
+        icon: <FaHeadset />,
+        description:
+            "Soluciones rápidas y profesionales para equipos, redes y sistemas.",
         details: [
-            "Diagnóstico general",
-            "Formateo e instalación de sistema operativo",
+            "Mantenimiento preventivo",
             "Optimización de rendimiento",
-            "Limpieza interna y mantenimiento",
-        ],
+            "Instalación de software",
+            "Solución de errores"
+        ]
     },
     {
-        id: "reparacion",
+        id: 2,
         title: "Reparación",
         icon: <FaTools />,
-        description: "Reparación de hardware y software",
+        description:
+            "Diagnóstico y reparación especializada de computadores y laptops.",
         details: [
-            "Cambio de discos duros o SSD",
-            "Reparación de fallas de encendido",
-            "Cambio de piezas dañadas",
-            "Actualización de componentes",
-        ],
+            "Cambio de componentes",
+            "Formateo profesional",
+            "Recuperación de datos",
+            "Limpieza interna"
+        ]
     },
     {
-        id: "consolas",
+        id: 3,
         title: "Consolas",
         icon: <FaGamepad />,
-        description: "Mantenimiento y reparación de consolas",
+        description:
+            "Mantenimiento y optimización para consolas de videojuegos.",
         details: [
-            "Limpieza interna",
+            "Limpieza profunda",
             "Cambio de pasta térmica",
-            "Reparación de controles",
-            "Solución de sobrecalentamiento",
-        ],
+            "Optimización de sistema",
+            "Revisión de ventilación"
+        ]
     },
     {
-        id: "web",
+        id: 4,
         title: "Desarrollo Web",
-        icon: <FaGlobe />,
-        description: "Creación de páginas modernas",
+        icon: <FaLaptopCode />,
+        description:
+            "Sitios web modernos, rápidos y visualmente impactantes.",
         details: [
-            "Diseño de páginas web",
-            "Landing pages profesionales",
-            "Optimización de rendimiento",
-            "Implementación de formularios",
-        ],
-    },
+            "Diseño responsivo",
+            "React + Vite",
+            "Landing pages premium",
+            "Optimización SEO"
+        ]
+    }
 ];
 
 function Services() {
+
     const [activeService, setActiveService] = useState(null);
 
-    return (
-        <section id="services" className="services">
-            <h2>Servicios</h2>
+    const toggleService = (id) => {
+        setActiveService(activeService === id ? null : id);
+    };
 
-            <div className="grid">
-                {services.map((s) => (
-                    <Card
-                        key={s.id}
-                        {...s}
-                        onClick={() =>
-                            setActiveService(
-                                activeService?.id === s.id ? null : s // 👈 toggle + objeto completo
-                            )
-                        }
-                    />
-                ))}
+    // EFECTO 3D
+    const handleMouseMove = (e) => {
+
+        const card = e.currentTarget;
+
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / 18) * -1;
+        const rotateY = (x - centerX) / 18;
+
+        card.style.transform = `
+            rotateX(${rotateX}deg)
+            rotateY(${rotateY}deg)
+            translateY(-10px)
+        `;
+
+        card.style.setProperty("--x", `${x}px`);
+        card.style.setProperty("--y", `${y}px`);
+    };
+
+    // RESET
+    const handleMouseLeave = (e) => {
+
+        e.currentTarget.style.transform =
+            "rotateX(0deg) rotateY(0deg) translateY(0px)";
+    };
+
+    return (
+        <section className="services" id="services">
+
+            {/* HEADER */}
+            <div className="services-header">
+
+                <span className="services-badge">
+                    SERVICIOS PROFESIONALES
+                </span>
+
+                <h2 className="services-title">
+                    Soluciones Tecnológicas
+                    <span> Modernas</span>
+                </h2>
+
+                <p className="services-subtitle">
+                    Tecnología futurista enfocada en
+                    rendimiento, diseño y experiencia premium.
+                </p>
+
             </div>
 
-            {/* DETALLE */}
-            {activeService && (
-                <div className="service-detail">
-                    <h3>{activeService.title}</h3>
-                    <p>{activeService.description}</p>
+            {/* GRID */}
+            <div className="services-grid">
 
-                    <ul>
-                        {activeService.details.map((item, i) => (
-                            <li key={i}>✔ {item}</li>
-                        ))}
-                    </ul>
-                </div>
-            )}
+                {servicesData.map((service) => (
+
+                    <motion.div
+                        key={service.id}
+                        className={`service-card ${activeService === service.id
+                            ? "active"
+                            : ""
+                            }`}
+
+                        onClick={() => toggleService(service.id)}
+
+                        onMouseMove={handleMouseMove}
+
+                        onMouseLeave={handleMouseLeave}
+
+                        initial={{
+                            opacity: 0,
+                            y: 80
+                        }}
+
+                        whileInView={{
+                            opacity: 1,
+                            y: 0
+                        }}
+
+                        transition={{
+                            duration: 0.7,
+                            delay: service.id * 0.12
+                        }}
+
+                        viewport={{
+                            once: true,
+                            amount: 0.2
+                        }}
+                    >
+
+                        {/* GLOW */}
+                        <div className="service-glow"></div>
+
+                        {/* ICON */}
+                        <div className="service-icon">
+                            {service.icon}
+                        </div>
+
+                        {/* CONTENT */}
+                        <h3>{service.title}</h3>
+
+                        <p>{service.description}</p>
+
+                        {/* DETAILS */}
+                        <div
+                            className={`service-details ${activeService === service.id
+                                ? "show"
+                                : ""
+                                }`}
+                        >
+                            <ul>
+                                {service.details.map((item, index) => (
+                                    <li key={index}>
+                                        ✦ {item}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                    </motion.div>
+
+                ))}
+
+            </div>
+
         </section>
     );
 }

@@ -1,8 +1,16 @@
 import { FaFire, FaRocket, FaLock } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 function About() {
     return (
-        <section id="about" className="about">
+        <motion.section
+            id="about"
+            className="about"
+            initial={{ opacity: 0, y: 80 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+        >
             <h2 className="about-title">Sobre MAICK</h2>
 
             <p className="about-text">
@@ -15,7 +23,9 @@ function About() {
             <div className="about-grid">
                 <div className="about-card">
                     <FaFire className="about-icon" />
+
                     <h3>Pasión por la calidad</h3>
+
                     <p>
                         Nos apasiona entregar resultados bien hechos, cuidando cada detalle
                         en cada servicio.
@@ -24,7 +34,9 @@ function About() {
 
                 <div className="about-card">
                     <FaRocket className="about-icon" />
+
                     <h3>Crecimiento constante</h3>
+
                     <p>
                         Aunque somos nuevos, trabajamos con disciplina para posicionarnos
                         en el mercado y crecer junto a nuestros clientes.
@@ -33,14 +45,16 @@ function About() {
 
                 <div className="about-card">
                     <FaLock className="about-icon" />
+
                     <h3>Confianza y seguridad</h3>
+
                     <p>
                         Garantizamos confidencialidad, responsabilidad y seguridad en cada
                         proceso.
                     </p>
                 </div>
             </div>
-        </section>
+        </motion.section>
     );
 }
 

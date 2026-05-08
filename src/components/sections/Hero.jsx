@@ -1,53 +1,101 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
-
-const phrases = [
-    "Soporte técnico",
-    "Reparación profesional",
-    "Reparación a consolas de videjuegos",
-    "Desarrollo web",
-];
+import { motion } from "framer-motion";
 
 function Hero() {
-    const [index, setIndex] = useState(0);
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setIndex((prev) => (prev + 1) % phrases.length);
-        }, 2500);
-
-        return () => clearInterval(interval);
-    }, []);
-
     return (
-        <section className="hero">
+        <section className="hero" id="hero">
 
-            <motion.h1
-                initial={{ opacity: 0, y: -20 }}
+            {/* GLOW CENTRAL */}
+            <div className="hero-glow"></div>
+
+            {/* CONTENIDO */}
+            <motion.div
+                className="hero-content"
+                initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1 }}
             >
-                Soluciones Tecnológicas
-            </motion.h1>
 
-            <p className="hero-subtitle">
-                Impulsamos el rendimiento con nuestros productos
-            </p>
+                {/* LOGO */}
+                <motion.img
+                    src="/Logo.jpg"
+                    alt="MAICK"
+                    className="hero-logo"
+                    initial={{ opacity: 0, scale: 0.7 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{
+                        duration: 1,
+                        delay: 0.2
+                    }}
+                />
 
-            {/* TEXTO DINÁMICO */}
-            <div className="dynamic-text">
-                <AnimatePresence mode="wait">
-                    <motion.span
-                        key={phrases[index]}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: 0.5 }}
+                {/* TITULO */}
+                <motion.h1
+                    className="hero-title"
+                    initial={{ opacity: 0, y: 40 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                        duration: 1,
+                        delay: 0.5
+                    }}
+                >
+                    MAICK
+                </motion.h1>
+
+                {/* SUBTITULO */}
+                <motion.p
+                    className="hero-subtitle"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{
+                        duration: 1,
+                        delay: 0.8
+                    }}
+                >
+                    Infraestructura tecnológica moderna,
+                    soporte especializado y experiencias digitales premium.
+                </motion.p>
+
+                {/* TEXTO DINÁMICO */}
+                <motion.div
+                    className="dynamic-text"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{
+                        duration: 1,
+                        delay: 1.1
+                    }}
+                >
+                    Soporte • Reparación • Desarrollo Web
+                </motion.div>
+
+                {/* BOTONES */}
+                <motion.div
+                    className="hero-buttons"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                        duration: 1,
+                        delay: 1.4
+                    }}
+                >
+
+                    <a
+                        href="#services"
+                        className="hero-btn primary"
                     >
-                        {phrases[index]}
-                    </motion.span>
-                </AnimatePresence>
-            </div>
+                        Explorar Servicios
+                    </a>
 
+                    <a
+                        href="#contact"
+                        className="hero-btn secondary"
+                    >
+                        Contactar
+                    </a>
+
+                </motion.div>
+
+            </motion.div>
         </section>
     );
 }

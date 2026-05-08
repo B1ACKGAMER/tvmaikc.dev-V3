@@ -3,7 +3,14 @@ import { motion } from "framer-motion";
 
 function Contact() {
     return (
-        <section id="contact" className="contact">
+        <motion.section
+            id="contact"
+            className="contact"
+            initial={{ opacity: 0, y: 80 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+        >
             <h2>Contacto</h2>
 
             <div className="contact-container">
@@ -67,7 +74,7 @@ function Contact() {
                 </motion.div>
 
             </div>
-        </section>
+        </motion.section>
     );
 }
 
