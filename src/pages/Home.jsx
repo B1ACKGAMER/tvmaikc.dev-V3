@@ -1,24 +1,23 @@
 import Navbar from "../components/layout/Navbar";
 import Hero from "../components/sections/Hero";
-import Services from "../components/sections/Services";
 import Contact from "../components/sections/Contact";
 import About from "../components/sections/About";
 import Owner from "../components/sections/Owner";
-import MagneticButton from "../components/MagneticButton";
+import ServicesDivision from "../components/sections/ServicesDivision";
+import Portfolio from "../components/sections/Portfolio";
+import Stats from "../components/sections/Stats";
 
-/* EFECTOS PRO */
-import RevealText from "../components/RevealText";
+/* EFECTOS */
 import ParticlesBackground from "../components/ParticlesBackground";
 import FloatingLights from "../components/FloatingLights";
 
 function Home() {
     return (
         <>
-            {/* FONDO PARTICLES */}
+            {/* FONDO */}
             <ParticlesBackground />
 
-
-            {/* LUCES FLOTANTES */}
+            {/* LUCES */}
             <FloatingLights />
 
             {/* NAVBAR */}
@@ -27,17 +26,23 @@ function Home() {
             {/* HERO */}
             <Hero />
 
-            {/* SOBRE NOSOTROS */}
+            {/* ABOUT */}
             <About />
 
             {/* SERVICIOS */}
-            <Services />
+            <ServicesDivision />
 
             {/* OWNER */}
             <Owner />
 
             {/* CONTACTO */}
             <Contact />
+
+            {/* PORTAFOLIO */}
+            <Portfolio />
+
+            {/* STAST */}
+            <Stats />
         </>
     );
 }

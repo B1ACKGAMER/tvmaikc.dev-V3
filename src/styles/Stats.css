@@ -1,0 +1,97 @@
+.stats {
+    position: relative;
+
+    padding: 120px 8%;
+
+    overflow: hidden;
+}
+
+/* GRID */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 30px;
+}
+
+/* CARD */
+
+.stats-card {
+    position: relative;
+
+    padding: 50px 30px;
+
+    border-radius: 28px;
+
+    overflow: hidden;
+
+    text-align: center;
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, 0.05),
+            rgba(255, 255, 255, 0.02));
+
+    border:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(16px);
+
+    transition:
+        transform 0.4s ease,
+        border 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+/* HOVER */
+
+.stats-card:hover {
+    transform:
+        translateY(-10px);
+
+    border:
+        1px solid rgba(0, 247, 255, 0.25);
+
+    box-shadow:
+        0 15px 40px rgba(0, 247, 255, 0.12);
+}
+
+/* NUMBER */
+
+.stats-card h2 {
+    font-size: 4rem;
+
+    margin-bottom: 15px;
+
+    color: #00f7ff;
+
+    text-shadow:
+        0 0 20px rgba(0, 247, 255, 0.3);
+}
+
+/* TEXT */
+
+.stats-card p {
+    color: rgba(255, 255, 255, 0.7);
+
+    font-size: 1.05rem;
+
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .stats {
+        padding: 90px 20px;
+    }
+
+    .stats-card h2 {
+        font-size: 3rem;
+    }
+
+}

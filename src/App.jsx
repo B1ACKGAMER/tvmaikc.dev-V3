@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import Home from "./pages/Home";
+
 import CustomCursor from "./components/CustomCursor";
 import Loader from "./components/Loader";
 
@@ -15,8 +16,17 @@ function App() {
         }, 3000);
 
         const moveGlow = (e) => {
-            document.body.style.setProperty("--x", `${e.clientX}px`);
-            document.body.style.setProperty("--y", `${e.clientY}px`);
+
+            document.body.style.setProperty(
+                "--x",
+                `${e.clientX}px`
+            );
+
+            document.body.style.setProperty(
+                "--y",
+                `${e.clientY}px`
+            );
+
         };
 
         window.addEventListener("mousemove", moveGlow);
@@ -35,6 +45,8 @@ function App() {
     return (
         <>
             <CustomCursor />
+
+            {/* HOME */}
             <Home />
         </>
     );

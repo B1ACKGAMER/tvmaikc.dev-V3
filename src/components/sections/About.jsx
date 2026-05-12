@@ -27,8 +27,7 @@ function About() {
                     <h3>Pasión por la calidad</h3>
 
                     <p>
-                        Nos apasiona entregar resultados bien hechos, cuidando cada detalle
-                        en cada servicio.
+                        Nos apasiona ofrecer resultados de alta calidad, cuidando cada detalle para garantizar excelencia y satisfacción en cada servicio que brindamos.
                     </p>
                 </div>
 
@@ -38,8 +37,7 @@ function About() {
                     <h3>Crecimiento constante</h3>
 
                     <p>
-                        Aunque somos nuevos, trabajamos con disciplina para posicionarnos
-                        en el mercado y crecer junto a nuestros clientes.
+                        Aunque somos una empresa en crecimiento, trabajamos con disciplina, compromiso y dedicación para posicionarnos en el mercado y crecer de la mano junto a nuestros clientes.
                     </p>
                 </div>
 
@@ -49,8 +47,7 @@ function About() {
                     <h3>Confianza y seguridad</h3>
 
                     <p>
-                        Garantizamos confidencialidad, responsabilidad y seguridad en cada
-                        proceso.
+                        Garantizamos confidencialidad, responsabilidad y seguridad en cada proceso, brindando confianza y respaldo en cada servicio que realizamos.
                     </p>
                 </div>
             </div>
